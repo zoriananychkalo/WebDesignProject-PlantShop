@@ -1,35 +1,45 @@
 <h1>Contact</h1>
-<div class="row g-4">
-  <div class="col-md-6">
-    <p class="lead">Questions about a plant or an order? Get in touch.</p>
-    <address>
-      {{site.contact.address}}<br>
-      <a href="mailto:{{site.contact.email}}">{{site.contact.email}}</a><br>
-      <a href="tel:{{site.contact.phone}}">{{site.contact.phone}}</a>
-    </address>
-    <p>{{site.contact.hours}}</p>
-  </div>
-  <div class="col-md-6">
+
+<div class="contact row">
+  <div class="contact-content col-md-8 col-lg-6">
+    <p class="contact-intro">Questions about a plant or an order? Get in touch.</p>
+
     <h2 class="h4">Send us a message</h2>
-    <form>
-      <div class="mb-3">
+
+    <form class="contact-form">
+      <div class="form-field">
         <label for="contact-name" class="form-label">Name</label>
-        <input type="text" class="form-control" id="contact-name" autocomplete="name" required>
+        <input type="text"
+               class="form-control"
+               id="contact-name"
+               autocomplete="name"
+               required>
       </div>
-      <div class="mb-3">
+
+      <div class="form-field">
         <label for="contact-email" class="form-label">Email</label>
-        <input type="email" class="form-control" id="contact-email" autocomplete="email" required>
+        <input type="email"
+               class="form-control"
+               id="contact-email"
+               autocomplete="email"
+               required>
       </div>
-      <div class="mb-3">
+
+      <div class="form-field">
         <label for="contact-message" class="form-label">Message</label>
-        <textarea class="form-control" id="contact-message" rows="5" required></textarea>
+        <textarea class="form-control"
+                  id="contact-message"
+                  rows="5"
+                  required></textarea>
       </div>
+
       <button type="submit" class="btn btn-primary">Send message</button>
     </form>
-    <p class="alert alert-success"
+
+    {{!-- Shown after sending (must stay right after the form) --}}
+    <p class="contact-confirmation alert alert-success"
        tabindex="-1"
        role="status"
        hidden>Thank you, your message has been sent.</p>
   </div>
 </div>
-</main>

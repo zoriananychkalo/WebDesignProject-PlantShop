@@ -59,10 +59,6 @@ nav ul li a:hover {
   border-radius: 6px;
 }
 
-.product-detail-image {
-  max-width: 400px;
-}
-
 .category-name,
 .product-card-name {
   margin-top: 8px;
@@ -108,4 +104,16 @@ nav ul li a:hover {
 
 .cart-item input {
   width: 64px;
+}
+
+.product-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+.product-detail-price {
+  font-size: 24px;
+  font-weight: 600;
 }
