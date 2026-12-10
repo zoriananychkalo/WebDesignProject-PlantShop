@@ -4,15 +4,22 @@
   {{> _head}}
 </head>
 <body>
-  {{> _nav}}
+  <ul class="usp">
+    {{#each usp}}
+    <li>{{this}}</li>
+    {{/each}}
+  </ul>
 
-  <main>
-    {{{body}}}
-  </main>
+   <div class="wrapper">
+    {{> _nav}}
+
+    <main>
+      {{{body}}}
+    </main>
+  </div>
 
   {{> _footer}}
 
-  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/js/cart.js"></script>
   <script src="/js/forms.js"></script>
 </body>

@@ -1,4 +1,12 @@
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.wrapper {
+  flex: 1;
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 16px;
@@ -8,7 +16,6 @@ a {
   text-decoration: none;
 }
 
-footer,
 section {
   margin-top: 48px;
 }
@@ -17,13 +24,37 @@ section {
   text-align: center;
 }
 
+/* lists without bullets */
+.usp,
+nav ul,
+.cart-list,
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+/* green blocks: top strip and footer */
+.usp,
+.footer {
+  background-color: #2A3B28;
+  color: #FAF6EE;
+}
+
+.usp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 32px;
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
 /* navigation */
 nav ul {
   display: flex;
   align-items: center;
   gap: 8px;
-  list-style: none;
-  padding-left: 0;
 }
 
 .cart-nav-item {
@@ -40,15 +71,23 @@ nav ul li a:hover {
   color: white;
 }
 
-/* categories and products */
+/* grids: categories, products, product page, footer */
 .category-list,
-.product-grid {
+.product-grid,
+.product-detail,
+.footer-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
 }
 
-/* photos are cropped to fit */
+.product-detail {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+/* photos are always 3:2, cropped to fit */
 .category-image,
 .product-card-image,
 .product-detail-image {
@@ -75,21 +114,16 @@ nav ul li a:hover {
   display: none;
 }
 
-.product-card-price {
+.product-card-price,
+.product-detail-price {
   font-weight: 600;
 }
 
-/*  forms  */
 .form-field {
   margin-bottom: 16px;
 }
 
-/*  cart  */
-.cart-list {
-  list-style: none;
-  padding: 0;
-}
-
+/* cart */
 .cart-item {
   display: flex;
   flex-wrap: wrap;
@@ -106,14 +140,30 @@ nav ul li a:hover {
   width: 64px;
 }
 
-.product-detail {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 32px;
-  align-items: center;
+/* footer */
+.footer {
+  margin-top: 48px;
+  padding: 48px 0 16px;
 }
 
-.product-detail-price {
-  font-size: 24px;
-  font-weight: 600;
+.footer a {
+  color: #FAF6EE;
+}
+
+.footer a:hover {
+  color: #C8B254;
+}
+
+.footer-columns {
+  gap: 32px;
+}
+
+.footer-title {
+  color: inherit;
+  font-size: 18px;
+}
+
+.footer-copyright {
+  margin-top: 32px;
+  font-size: 14px;
 }

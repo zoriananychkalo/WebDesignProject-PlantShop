@@ -1,4 +1,33 @@
-<footer>
- <p>&copy; ATU Sligo 2026. Zoriana Nychkalo - S00289335</p>
+<footer class="footer">
+  <div class="wrapper">
+    <div class="footer-columns">
+      <div class="footer-column">
+        <h2 class="footer-title">Shop</h2>
+        <ul class="footer-links">
+          {{#each categories}}
+          <li><a href="/shop/{{slug}}">{{name}}</a></li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2 class="footer-title">Customer service</h2>
+        <ul class="footer-links">
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/about">About us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2 class="footer-title">My account</h2>
+        <ul class="footer-links">
+          <li><a href="/account">Login or register</a></li>
+          <li><a href="/cart">Cart</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-copyright">© ATU Sligo 2026. Zoriana Nychkalo - S00289335</p>
+   </div>
 </footer>
     
