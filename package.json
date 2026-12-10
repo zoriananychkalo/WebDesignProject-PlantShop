@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "bootstrap": "^5.3.9",
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1"
   }

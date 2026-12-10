@@ -40,6 +40,7 @@ app.set('views',  'views');
 // where to find static files - css, images, js
 
 app.use(express.static('public'));
+app.use('/vendor/bootstrap', express.static('node_modules/bootstrap/dist'));
 
 // home page or home route
 app.get('/', (req, res) => {
@@ -66,6 +67,11 @@ app.get('/contact', (req, res) => {
   // about route
   app.get('/about', (req, res) => {
   res.render('about', { title: 'About us' });
+});
+
+// account route
+app.get('/account', (req, res) => {
+  res.render('account', { title: 'Account' });
 });
 
 // shop route - lists every product

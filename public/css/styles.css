@@ -17,10 +17,9 @@ nav ul {
     margin-left: auto;
 }
 
-.active {
-    color: white;
-    background-color: green;
-    padding: 0.5em;
+nav a.active {
+  background-color: green;
+  color: white;
 }
 
 nav ul li a:hover {
