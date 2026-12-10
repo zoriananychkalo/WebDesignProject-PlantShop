@@ -32,9 +32,6 @@ p {
     color: blue;
 }
 
-
-
-
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -126,4 +123,8 @@ p {
     .cart-item > :not(img):not(.cart-item-details) {
         grid-column: 2;
     }
+}
+
+.form-field {
+  margin-bottom: 16px;
 }

@@ -1,7 +1,24 @@
-<main>
 <section class="hero rounded text-center">
   <h1>Growing happiness</h1>
   <p class="lead">Houseplants, pots and plant care, delivered to your door.</p>
   <a class="btn btn-accent btn-lg fw-bold" href="/shop">Shop all products</a>
 </section>
-</main>
+
+<section class="categories">
+  <h2>Shop by category</h2>
+  <div class="category-list">
+    {{#each categories}}
+    <a class="category" href="/shop/{{slug}}">
+      <div class="category-image">
+        <img src="{{products.0.image}}" alt="">
+      </div>
+      <h3 class="category-name">{{name}}</h3>
+    </a>
+    {{/each}}
+  </div>
+</section>
+
+<section class="popular">
+  <h2>Popular right now</h2>
+  {{> _productGrid products=featured}}
+</section>

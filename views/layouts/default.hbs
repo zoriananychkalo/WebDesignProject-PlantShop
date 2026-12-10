@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        {{> _head}}
-    </head>
-    <body>
-        {{> _nav}}
-        {{{body}}}
-        {{> _footer}}
-        {{!-- loaded on every page so the cart count in the nav is always up to date --}}
-        <script src="/js/cart.js"></script>
-    </body>
+<head>
+  {{> _head}}
+</head>
+<body>
+  {{> _nav}}
+
+  <main>
+    {{{body}}}
+  </main>
+
+  {{> _footer}}
+
+  <script src="/js/cart.js"></script>
+  <script src="/js/forms.js"></script>
+</body>
 </html>

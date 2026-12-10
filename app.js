@@ -63,6 +63,10 @@ app.get('/contact', (req, res) => {
     console.log('contact')
   });
 
+  // about route
+  app.get('/about', (req, res) => {
+  res.render('about', { title: 'About us' });
+});
 
 // shop route - lists every product
 app.get('/shop', (req, res) => {
@@ -135,6 +139,7 @@ app.use((req, res) => {
 // Start the server
 // this code will give an error if the port is already in use,
 //  for example if you have another terminal running the app
+
 
 app.listen(PORT, (error) => {
   // error is only set if the server could not start

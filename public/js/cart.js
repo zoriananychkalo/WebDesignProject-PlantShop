@@ -11,6 +11,9 @@
 
 const CART_KEY = 'cart';
 
+// orders over this amount (in euro) get free delivery
+const FREE_DELIVERY_OVER = 50;
+
 // ---------- HTML templates: change these to restyle the cart page ----------
 
 // HTML for one row in the cart. "product" comes from products.json.
@@ -141,6 +144,44 @@ async function renderCart() {
   container.innerHTML = `<ul class="cart-list">${rows}</ul>` + cartSummaryHTML(total);
 }
 
+// build the short list of products on the checkout page
+async function renderOrderSummary() {
+  const container = document.getElementById('order-items');
+  const cart = getCart();
+
+  if (cart.length === 0) {
+    container.innerHTML = emptyCartHTML();
+    return;
+  }
+
+  const response = await fetch('/api/products');
+  const products = await response.json();
+
+  let rows = '';
+  let total = 0;
+  cart.forEach((item) => {
+    const product = products.find((p) => p.id === item.id);
+    if (product) {
+      rows += `
+        <li class="order-item">
+          <span>${product.name} &times; ${item.qty}</span>
+          <span>${euro(product.price * item.qty)}</span>
+        </li>`;
+      total += product.price * item.qty;
+    }
+  });
+
+  // tell the customer when the order qualifies for free delivery
+  const delivery = total > FREE_DELIVERY_OVER
+    ? '<p class="free-delivery">Your order qualifies for free delivery.</p>'
+    : '';
+
+  container.innerHTML = `
+    <ul class="order-list">${rows}</ul>
+    <p>Total: <strong>${euro(total)}</strong></p>
+    ${delivery}`;
+}
+
 // ---------- listening for clicks and changes ----------
 
 // one click listener for the whole page. It checks what was clicked.
@@ -155,7 +196,7 @@ document.addEventListener('click', (event) => {
                  || document.querySelector('[data-cart-message]');
     if (message) {
       const card = addButton.closest('article');
-      const name = card ? card.querySelector('h1, h2').textContent : 'Item';
+      const name = card ? card.querySelector('h1, h2, h3').textContent : 'Item';
       message.textContent = `Added ${name} to your cart.`;
     }
   }
@@ -189,4 +230,8 @@ document.addEventListener('change', async (event) => {
 updateCartCount();
 if (document.getElementById('cart-items')) {
   renderCart();
+}
+
+if (document.getElementById('order-items')) {
+  renderOrderSummary();
 }
