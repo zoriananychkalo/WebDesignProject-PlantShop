@@ -20,10 +20,6 @@ section {
   margin-top: 48px;
 }
 
-.hero {
-  text-align: center;
-}
-
 /* lists without bullets */
 .usp,
 nav ul,
@@ -33,8 +29,9 @@ nav ul,
   padding: 0;
 }
 
-/* green blocks: top strip and footer */
+/* green blocks: top strip, hero and footer */
 .usp,
+.hero,
 .footer {
   background-color: #2A3B28;
   color: #FAF6EE;
@@ -50,25 +47,83 @@ nav ul,
   font-size: 14px;
 }
 
-/* navigation */
-nav ul {
+/* navigation: logo on the left, links next to it, account and cart on the right */
+nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 32px;
+  padding: 16px 0;
+  border-bottom: 1px solid #DDD6C8;
 }
 
-.cart-nav-item {
+nav img {
+  height: 56px;
+}
+
+nav ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.account-nav-item {
   margin-left: auto;
 }
 
-nav a.active {
-  background-color: green;
-  color: white;
+nav ul a {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #2A3B28;
+  font-weight: 600;
 }
 
-nav ul li a:hover {
-  background-color: rgb(100, 0, 27);
+nav ul a:hover {
+  background-color: #DDD6C8;
+}
+
+/* icons have no hover effect */
+nav ul a.nav-icon:hover {
+  background: none;
+}
+
+nav ul a.active {
+  background-color: #2A3B28;
+  color: #FAF6EE;
+}
+
+/* hero */
+.hero {
+  margin-top: 24px;
+  padding: 64px 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.hero h1 {
+  color: inherit;
+}
+
+.hero p {
+  font-size: 20px;
+}
+
+.hero .btn {
+  background-color: #D46038;
+  border-color: #D46038;
   color: white;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.hero .btn:hover {
+  background-color: #FAF6EE;
+  border-color: #FAF6EE;
+  color: #2A3B28;
 }
 
 /* grids: categories, products, product page, footer */
@@ -166,4 +221,15 @@ nav ul li a:hover {
 .footer-copyright {
   margin-top: 32px;
   font-size: 14px;
+}
+
+.cart-remove {
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+}
+
+.cart-remove:hover {
+  background-color: #DDD6C8;
 }
