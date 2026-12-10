@@ -31,6 +31,23 @@ app.engine(
 // load the product catalogue from a JSON file
 // each product has: id, name, description, price, image, alt
 const products = require('./data/products.json');
+
+// group the products by category: [{ name, slug, products }]
+// the home page and the shop page both use this list
+const categories = [];
+products.forEach((product) => {
+  let category = categories.find((c) => c.name === product.category);
+  if (!category) {
+    category = {
+      name: product.category,
+      slug: product.category.toLowerCase(),
+      products: [],
+    };
+    categories.push(category);
+  }
+  category.products.push(product);
+});
+
 // set the view engine to handlesbards
 app.set('view engine', 'hbs');
 // where to find all of the view
@@ -44,53 +61,58 @@ app.use('/vendor/bootstrap', express.static('node_modules/bootstrap/dist'));
 
 // home page or home route
 app.get('/', (req, res) => {
-
-  // set active for navigation
-  state={home:true}
-  // set specifics for <head>
-  head={title: "Home - Week 1"}
-  // pass object to to render in "index"
-  res.render('index', {state, head});
-  // send this to terminal where node app is running
-  console.log('home')
-
+  const state = { home: true };
+  const head = { title: 'Home' };
+  // the products marked "featured": true in products.json
+  const featured = products.filter((product) => product.featured);
+  res.render('index', { state, head, categories, featured });
 });
 
 // contact route
 app.get('/contact', (req, res) => {
     state={contact : true}
-    head={title:"Contact - Week 1"}
+    head={title:"Contact"}
     res.render('contact', { state, head});
     console.log('contact')
   });
 
-  // about route
-  app.get('/about', (req, res) => {
-  res.render('about', { title: 'About us' });
+// about route
+app.get('/about', (req, res) => {
+  const head = { title: 'About us' };
+  res.render('about', { head });
 });
 
 // account route
 app.get('/account', (req, res) => {
-  res.render('account', { title: 'Account' });
+  const head = { title: 'Account' };
+  res.render('account', { head });
 });
 
-// shop route - lists every product
+// shop route - every category with its products
 app.get('/shop', (req, res) => {
   const state = { shop: true };
   const head = { title: 'Shop' };
-  // pass the whole products array to the "shop" view
-  // the view loops over it with {{#each products}}
-  // group the products by category so shop.hbs can show an <h2> per category
-  const categories = [];
-  products.forEach((p) => {
-    let group = categories.find((c) => c.name === p.category);
-    if (!group) {
-      group = { name: p.category, products: [] };
-      categories.push(group);
-    }
-    group.products.push(p);
+  res.render('shop', { state, head, visibleCategories: categories });
+});
+
+// one category, e.g. /shop/plants
+app.get('/shop/:slug', (req, res) => {
+  const category = categories.find((c) => c.slug === req.params.slug);
+
+  // no category with this slug - show the 404 page
+  if (!category) {
+    const head = { title: 'Category not found' };
+    return res.status(404).render('404', { head });
+  }
+
+  const state = { shop: true };
+  const head = { title: category.name };
+  res.render('shop', {
+    state,
+    head,
+    visibleCategories: [category],
+    singleCategory: true,
   });
-  res.render('shop', { state, head, categories });
 });
 
 // product detail route - :id is a route parameter

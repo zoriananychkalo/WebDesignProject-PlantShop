@@ -1,12 +1,11 @@
-<h1>Shop</h1>
+<h1>{{head.title}}</h1>
 
-  {{#each categories}}
-  <section class="product-category">
-    <h2>{{name}}</h2>
-    <div class="product-grid">
-    {{#each products}}
-      {{> _productCard}}
-    {{/each}}
-    </div>
-  </section>
-  {{/each}}
+{{#each visibleCategories}}
+<section class="category-section">
+  {{!-- on the full shop page each category gets a heading; on a single category page the h1 is enough --}}
+  {{#unless ../singleCategory}}
+  <h2>{{name}}</h2>
+  {{/unless}}
+  {{> _productGrid}}
+</section>
+{{/each}}

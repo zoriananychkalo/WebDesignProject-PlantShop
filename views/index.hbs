@@ -1,23 +1,26 @@
-<section class="hero rounded text-center">
+{{!-- Hero --}}
+<section class="hero">
   <h1>Growing happiness</h1>
-  <p class="lead">Houseplants, pots and plant care, delivered to your door.</p>
-  <a class="btn btn-accent btn-lg fw-bold" href="/shop">Shop all products</a>
+  <p>Houseplants, pots and plant care, delivered to your door.</p>
+  <a class="btn btn-primary" href="/shop">Shop all products</a>
 </section>
 
+{{!-- Categories: one tile per category, links to /shop/<slug> --}}
 <section class="categories">
   <h2>Shop by category</h2>
   <div class="category-list">
     {{#each categories}}
     <a class="category" href="/shop/{{slug}}">
-      <div class="category-image">
-        <img src="{{products.0.image}}" alt="">
-      </div>
+      <img class="category-image"
+           src="{{products.0.image}}"
+           alt="">
       <h3 class="category-name">{{name}}</h3>
     </a>
     {{/each}}
   </div>
 </section>
 
+{{!-- Featured products --}}
 <section class="popular">
   <h2>Popular right now</h2>
   {{> _productGrid products=featured}}

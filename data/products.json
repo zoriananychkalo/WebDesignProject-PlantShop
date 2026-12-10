@@ -6,7 +6,8 @@
     "description": "Large glossy leaves, easy to care for. 30cm pot.",
     "price": 24.0,
     "image": "/images/products/placeholder.svg",
-    "alt": "Monstera product photo"
+    "alt": "Monstera product photo",
+    "featured": true
   },
   {
     "id": "2",
@@ -42,7 +43,8 @@
     "description": "White glazed pot with drainage hole. 15cm.",
     "price": 9.5,
     "image": "/images/products/placeholder.svg",
-    "alt": "Photo of a terracotta ceramic pot"
+    "alt": "Photo of a terracotta ceramic pot",
+    "featured": true
   },
   {
     "id": "6",
@@ -69,7 +71,8 @@
     "description": "1.5 litre metal watering can with a long spout.",
     "price": 12.5,
     "image": "/images/products/placeholder.svg",
-    "alt": "Photo of a green watering can"
+    "alt": "Photo of a green watering can",
+    "featured": true
   },
   {
     "id": "9",
@@ -78,7 +81,8 @@
     "description": "Liquid feed for houseplants. 500ml.",
     "price": 6.95,
     "image": "/images/products/placeholder.svg",
-    "alt": "Photo of a bag of organic plant food"
+    "alt": "Photo of a bag of organic plant food",
+    "featured": true
   },
   {
     "id": "10",
@@ -88,5 +92,23 @@
     "price": 5.99,
     "image": "/images/products/placeholder.svg",
     "alt": "Photo of a plant mist sprayer"
+  },
+  {
+    "id": "11",
+    "name": "Terracotta Pot",
+    "category": "Pots",
+    "description": "Classic clay pot with a saucer. 12cm.",
+    "price": 7.5,
+    "image": "/images/products/placeholder.svg",
+    "alt": "Photo of a terracotta pot with a saucer"
+  },
+  {
+    "id": "12",
+    "name": "Pruning Scissors",
+    "category": "Accessories",
+    "description": "Sharp stainless steel scissors for trimming leaves and stems.",
+    "price": 11.0,
+    "image": "/images/products/placeholder.svg",
+    "alt": "Photo of small pruning scissors"
   }
 ]
