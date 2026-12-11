@@ -18,8 +18,8 @@ app.locals.usp = [
 // contact details and opening hours, shown on the contact page
 app.locals.contactDetails = {
   address: '12 Garden Street, Sligo, Ireland',
-  phone: '+353-71-000-0000',
-  email: 'hello@rootandleaf.example',
+  phone: '+353-89-123-4567',
+  email: 'hello@rootandleaf.ie',
   hours: [
     { days: 'Monday to Friday', time: '9:00 - 18:00' },
     { days: 'Saturday', time: '10:00 - 16:00' },
