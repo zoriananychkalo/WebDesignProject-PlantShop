@@ -27,13 +27,6 @@ app.locals.contactDetails = {
   ],
 };
 
-// social media links, shown as icons in the footer (icons: public/images/icon-<icon>.svg)
-app.locals.social = [
-  { name: 'Instagram', url: 'https://www.instagram.com/', icon: 'instagram' },
-  { name: 'Facebook', url: 'https://www.facebook.com/', icon: 'facebook' },
-  { name: 'YouTube', url: 'https://www.youtube.com/', icon: 'youtube' },
-];
-
 // configure express to use handlebars as templating engine
 app.engine(
   'hbs',
