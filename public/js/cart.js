@@ -20,16 +20,16 @@ const FREE_DELIVERY_OVER = 50;
 function cartItemHTML(product, qty) {
   return `
     <li class="cart-item">
-      <img class="cart-item-image" src="${product.image}" alt="" width="90" height="60">
+          <img class="cart-item-image" src="/images/products/${product.image}-300.webp" alt="" width="90" height="60">
       <div class="cart-item-details">
         <a href="/product/${product.id}">${product.name}</a>
-        <p class="price">${euro(product.price)} each</p>
+        <p>${euro(product.price)} each</p>
       </div>
       <div class="cart-item-quantity">
         <label for="qty-${product.id}">Quantity</label>
         <button type="button" class="qty-button" data-step="-1" data-id="${product.id}" aria-label="One less">&minus;</button>
         <input type="number" id="qty-${product.id}" min="1" max="99"
-               value="${qty}" data-qty="${product.id}">
+        value="${qty}" data-qty="${product.id}">
         <button type="button" class="qty-button" data-step="1" data-id="${product.id}" aria-label="One more">+</button>
       </div>
       <p class="line-total">${euro(product.price * qty)}</p>

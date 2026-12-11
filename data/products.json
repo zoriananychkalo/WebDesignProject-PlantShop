@@ -15,7 +15,7 @@
     "category": "Plants",
     "description": "Hardy and nearly impossible to kill. 20cm pot.",
     "price": 15.5,
-    "image": "/images/products/placeholder.svg",
+    "image": "snake-plant",
     "alt": "Snake Plant product photo"
   },
   {
@@ -24,7 +24,7 @@
     "category": "Plants",
     "description": "White flowers and great for shade. 20cm pot.",
     "price": 18.95,
-    "image": "/images/products/placeholder.svg",
+    "image": "peace-lily",
     "alt": "Peace Lily product photo"
   },
   {
@@ -33,7 +33,7 @@
     "category": "Plants",
     "description": "Tall tropical plant with large paddle-shaped leaves. 40cm pot.",
     "price": 34.0,
-    "image": "/images/products/placeholder.svg",
+    "image": "bird-of-paradise",
     "alt": "Bird of Paradise plant in a terracotta pot"
   },
   {
@@ -52,7 +52,7 @@
     "category": "Pots",
     "description": "Macramé hanger with a terracotta pot.",
     "price": 14.0,
-    "image": "/images/products/placeholder.svg",
+    "image": "hanging-planter",
     "alt": "Photo of a hanging basket planter"
   },
   {
@@ -61,7 +61,7 @@
     "category": "Pots",
     "description": "Tall pot for big plants. 35cm.",
     "price": 29.99,
-    "image": "/images/products/placeholder.svg",
+    "image": "large-pot",
     "alt": "Photo of a large beige floor pot"
   },
   {
@@ -79,7 +79,7 @@
     "name": "Mixed soil",
     "category": "Accessories",
     "description": "Nutrient-rich soil for healthy plant growth. 500g.",
-    "price": 6.95,
+    "price": 8.95,
     "image": "plant-food",
     "alt": "Soil for tropical plants",
     "featured": true
@@ -90,7 +90,7 @@
     "category": "Accessories",
     "description": "Fine-mist spray bottle for humidity-loving plants.",
     "price": 5.99,
-    "image": "/images/products/placeholder.svg",
+    "image": "mist-sprayer",
     "alt": "Photo of a plant mist sprayer"
   },
   {
@@ -99,16 +99,16 @@
     "category": "Pots",
     "description": "Classic clay pot with a saucer. 12cm.",
     "price": 7.5,
-    "image": "placeholder",
+    "image": "terracotta-pot",
     "alt": "Photo of a terracotta pot with a saucer"
   },
   {
     "id": "12",
-    "name": "Pruning Scissors",
+    "name": "Watering Spike",
     "category": "Accessories",
-    "description": "Sharp stainless steel scissors for trimming leaves and stems.",
-    "price": 11.0,
-    "image": "/images/products/placeholder.svg",
-    "alt": "Photo of small pruning scissors"
+    "description": "Terracota spike for easy watering of potted plants.",
+    "price": 10.0,
+    "image": "watering-spike",
+    "alt": "Photo of a terracotta watering spike"
   }
 ]
