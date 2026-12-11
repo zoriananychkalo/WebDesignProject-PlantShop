@@ -1,7 +1,5 @@
 <article>
-  <img class="product-card-image"
-       src="{{image}}"
-       alt="{{alt}}">
+  {{> _productPicture class="product-card-image" sizes="(min-width: 768px) 250px, 100vw" loading="lazy"}}
   <p class="product-card-category">{{category}}</p>
   <h3 class="product-card-name">
     <a href="/product/{{id}}">{{name}}</a>

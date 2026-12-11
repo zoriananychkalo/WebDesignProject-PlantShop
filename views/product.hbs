@@ -1,7 +1,5 @@
 <article class="product-detail">
-  <img class="product-detail-image"
-       src="{{product.image}}"
-       alt="{{product.alt}}">
+  {{> _productPicture product class="product-detail-image" sizes="(min-width: 768px) 50vw, 100vw" loading="eager"}}
 
   <div>
     <h1>{{product.name}}</h1>

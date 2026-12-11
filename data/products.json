@@ -5,7 +5,7 @@
     "category": "Plants",
     "description": "Large glossy leaves, easy to care for. 30cm pot.",
     "price": 24.0,
-    "image": "/images/products/placeholder.svg",
+    "image": "monstera",
     "alt": "Monstera product photo",
     "featured": true
   },
@@ -42,7 +42,7 @@
     "category": "Pots",
     "description": "White glazed pot with drainage hole. 15cm.",
     "price": 9.5,
-    "image": "/images/products/placeholder.svg",
+    "image": "ceramic-pot",
     "alt": "Photo of a terracotta ceramic pot",
     "featured": true
   },
@@ -70,18 +70,18 @@
     "category": "Accessories",
     "description": "1.5 litre metal watering can with a long spout.",
     "price": 12.5,
-    "image": "/images/products/placeholder.svg",
+    "image": "watering-can",
     "alt": "Photo of a green watering can",
     "featured": true
   },
   {
     "id": "9",
-    "name": "Plant Food",
+    "name": "Mixed soil",
     "category": "Accessories",
-    "description": "Liquid feed for houseplants. 500ml.",
+    "description": "Nutrient-rich soil for healthy plant growth. 500g.",
     "price": 6.95,
-    "image": "/images/products/placeholder.svg",
-    "alt": "Photo of a bag of organic plant food",
+    "image": "plant-food",
+    "alt": "Soil for tropical plants",
     "featured": true
   },
   {
@@ -99,7 +99,7 @@
     "category": "Pots",
     "description": "Classic clay pot with a saucer. 12cm.",
     "price": 7.5,
-    "image": "/images/products/placeholder.svg",
+    "image": "placeholder",
     "alt": "Photo of a terracotta pot with a saucer"
   },
   {

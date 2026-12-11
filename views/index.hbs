@@ -11,9 +11,18 @@
   <div class="category-list">
     {{#each categories}}
     <a href="/shop/{{slug}}">
-      <img class="category-image"
-           src="{{products.0.image}}"
-           alt="">
+      <picture>
+        <source type="image/webp"
+                srcset="/images/categories/{{slug}}-300.webp 300w,
+                        /images/categories/{{slug}}-600.webp 600w"
+                sizes="(min-width: 768px) 350px, 100vw">
+        <img class="category-image"
+             src="/images/categories/{{slug}}-600.jpg"
+             alt=""
+             width="600"
+             height="400"
+             loading="lazy">
+      </picture>
       <h3 class="category-name">{{name}}</h3>
     </a>
     {{/each}}

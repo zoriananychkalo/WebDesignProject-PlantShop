@@ -28,9 +28,7 @@ body {
   font-family: var(--font-body);
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   font-family: var(--font-heading);
 }
 
@@ -223,6 +221,7 @@ nav ul a.nav-icon:hover img, nav ul a.nav-icon:focus-visible img {
 .category-image, .product-card-image, .product-detail-image, .cart-item-image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: var(--radius);
