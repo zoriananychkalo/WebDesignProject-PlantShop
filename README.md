@@ -5,15 +5,17 @@ Root & Leaf is an online shop prototype for houseplants, pots and plant-care acc
 
 
 ## Features
-• Home page with a hero banner, category tiles and featured products
-• Shop page showing all products, or one category (Plants, Pots, Accessories)
-• Product detail pages
-• Shopping cart saved in the browser's localStorage, with quantity changes and item removal
-• Checkout form (no card details are collected)
-• Login and register pages as a prototype
-• About and Contact pages
-• Custom 404 page
-• Responsive layout built with Bootstrap 5 and a custom stylesheet, with responsive images (WebP and JPEG)
+
+- Home page with a hero banner, category tiles and featured products
+- Shop page showing all products, or one category (Plants, Pots, Accessories)
+- Product detail pages
+- Shopping cart saved in the browser's localStorage, with quantity changes and item removal
+- Checkout form (no card details are collected)
+- Login and register pages as a prototype
+- About and Contact pages
+- Custom 404 page
+- Responsive layout built with Bootstrap 5 and a custom stylesheet, with responsive images (WebP and JPEG)
+
 
 ## Installation and usage
 ```
