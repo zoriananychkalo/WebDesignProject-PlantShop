@@ -1,9 +1,9 @@
 <h1>Checkout</h1>
 
-<div class="checkout row g-4">
+<div class="row g-4">
 
   {{!-- Left column: delivery form --}}
-  <section class="checkout-details col-md-7 col-lg-6">
+  <section class="col-md-7 col-lg-6">
     <h2 class="h4">Delivery details</h2>
 
     <form id="checkout-form">
@@ -41,16 +41,16 @@
         </div>
       </div>
 
-      <p class="payment-note">You pay when your order is delivered. We never ask for card details on this site.</p>
+      <p>You pay when your order is delivered. We never ask for card details on this site.</p>
       <button type="submit" class="btn btn-primary">Place order</button>
     </form>
 
     {{!-- Shown after the order is placed (must stay right after the form) --}}
-    <p class="order-confirmation alert alert-success" tabindex="-1" role="status" hidden>Thank you for your order!</p>
+    <p class="alert alert-success" tabindex="-1" role="status" hidden>Thank you for your order!</p>
   </section>
 
   {{!-- Right column: what the customer is buying --}}
-  <section class="checkout-summary col-md-5 col-lg-5 offset-lg-1" id="order-summary">
+  <section class="col-md-5 col-lg-5 offset-lg-1" id="order-summary">
     <h2 class="h4">Your order</h2>
     {{!-- cart.js fills this in from localStorage --}}
     <div id="order-items" class="order-box"></div>

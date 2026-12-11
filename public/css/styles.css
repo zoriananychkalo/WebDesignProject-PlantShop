@@ -46,12 +46,6 @@ main {
   padding: var(--space-xl) 0 var(--space-xxl);
 }
 
-/* pages with only text: a narrower column in the middle */
-.centered-page {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
 .centered-text {
   text-align: center;
 }
@@ -70,20 +64,13 @@ section {
 }
 
 /* lists without bullets */
-.usp,
-nav ul,
-.cart-list,
-.order-list,
-.footer-links,
-.footer-social {
+.usp, nav ul, .cart-list, .order-list, .footer-links {
   list-style: none;
   padding: 0;
 }
 
 /* green blocks: top strip, hero and footer */
-.usp,
-.hero,
-.footer {
+.usp, .hero, .footer {
   background-color: var(--green);
   color: var(--cream);
 }
@@ -125,8 +112,7 @@ nav ul {
 }
 
 /* buttons that only show an icon: menu and remove from cart */
-.nav-toggle,
-.cart-remove {
+.nav-toggle, .cart-remove {
   padding: var(--space-s);
   border: 0;
   background: none;
@@ -151,7 +137,7 @@ nav ul a.active {
   color: var(--cream);
 }
 
-/* account, cart and social icons: no background, the icon grows a little instead */
+/* account and cart icons: no background, the icon grows a little instead */
 nav ul a.nav-icon {
   padding: var(--space-s);
 }
@@ -160,15 +146,11 @@ nav ul a.nav-icon:hover {
   background: none;
 }
 
-nav ul a.nav-icon img,
-.footer-social img {
+nav ul a.nav-icon img {
   transition: transform 0.2s;
 }
 
-nav ul a.nav-icon:hover img,
-nav ul a.nav-icon:focus-visible img,
-.footer-social a:hover img,
-.footer-social a:focus-visible img {
+nav ul a.nav-icon:hover img, nav ul a.nav-icon:focus-visible img {
   transform: scale(1.2);
 }
 
@@ -191,16 +173,16 @@ nav ul a.nav-icon:focus-visible img,
   }
 }
 
-/* buttons: green, gold when hovered */
+/* buttons: green, terracotta when hovered */
 .btn-primary {
   --bs-btn-bg: var(--green);
   --bs-btn-border-color: var(--green);
-  --bs-btn-hover-bg: var(--gold);
-  --bs-btn-hover-border-color: var(--gold);
-  --bs-btn-hover-color: var(--green);
-  --bs-btn-active-bg: var(--gold);
-  --bs-btn-active-border-color: var(--gold);
-  --bs-btn-active-color: var(--green);
+  --bs-btn-hover-bg: var(--terracotta);
+  --bs-btn-hover-border-color: var(--terracotta);
+  --bs-btn-hover-color: var(--cream);
+  --bs-btn-active-bg: var(--terracotta);
+  --bs-btn-active-border-color: var(--terracotta);
+  --bs-btn-active-color: var(--cream);
   font-weight: 600;
 }
 
@@ -226,10 +208,7 @@ nav ul a.nav-icon:focus-visible img,
 }
 
 /* grids: categories, products, product page, footer */
-.category-list,
-.product-grid,
-.product-detail,
-.footer-columns {
+.category-list, .product-grid, .product-detail, .footer-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-l);
@@ -241,10 +220,7 @@ nav ul a.nav-icon:focus-visible img,
 }
 
 /* photos are always 3:2, cropped to fit */
-.category-image,
-.product-card-image,
-.product-detail-image,
-.cart-item-image {
+.category-image, .product-card-image, .product-detail-image, .cart-item-image {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
@@ -252,8 +228,7 @@ nav ul a.nav-icon:focus-visible img,
   border-radius: var(--radius);
 }
 
-.category-name,
-.product-card-name {
+.category-name, .product-card-name {
   margin-top: var(--space-s);
   font-size: var(--text-large);
 }
@@ -268,8 +243,7 @@ nav ul a.nav-icon:focus-visible img,
   display: none;
 }
 
-.product-card-price,
-.product-detail-price {
+.product-card-price, .product-detail-price {
   font-weight: 600;
 }
 
@@ -311,8 +285,7 @@ nav ul a.nav-icon:focus-visible img,
   border-radius: var(--radius-large);
 }
 
-.order-item,
-.order-total {
+.order-item, .order-total {
   display: flex;
   justify-content: space-between;
   gap: var(--space-m);
@@ -350,8 +323,7 @@ nav ul a.nav-icon:focus-visible img,
   margin: 0;
 }
 
-.line-total,
-.cart-summary {
+.line-total, .cart-summary {
   text-align: right;
 }
 
@@ -376,8 +348,7 @@ nav ul a.nav-icon:focus-visible img,
   appearance: textfield;
 }
 
-.cart-item input::-webkit-inner-spin-button,
-.cart-item input::-webkit-outer-spin-button {
+.cart-item input::-webkit-inner-spin-button, .cart-item input::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
 }
@@ -424,12 +395,6 @@ nav ul a.nav-icon:focus-visible img,
 
 .footer-title {
   font-size: var(--text-large);
-}
-
-.footer-social {
-  display: flex;
-  gap: var(--space-m);
-  margin: var(--space-m) 0 0;
 }
 
 .footer-copyright {

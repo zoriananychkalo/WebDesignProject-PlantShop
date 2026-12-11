@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="wrapper">
     <div class="footer-columns">
-      <div class="footer-column">
+      <div>
         <h2 class="footer-title">Shop</h2>
         <ul class="footer-links">
           {{#each categories}}
@@ -10,7 +10,7 @@
         </ul>
       </div>
 
-      <div class="footer-column">
+      <div>
         <h2 class="footer-title">Customer service</h2>
         <ul class="footer-links">
           <li><a href="/contact">Contact</a></li>
@@ -18,16 +18,11 @@
         </ul>
       </div>
 
-      <div class="footer-column">
+      <div>
         <h2 class="footer-title">Get in touch</h2>
         <ul class="footer-links">
           <li><a href="tel:{{contactDetails.phone}}">{{contactDetails.phone}}</a></li>
           <li><a href="mailto:{{contactDetails.email}}">{{contactDetails.email}}</a></li>
-        </ul>
-        <ul class="footer-social">
-          {{#each social}}
-          <li><a href="{{url}}"><img src="/images/icon-{{icon}}.svg" alt="{{name}}" width="24" height="24"></a></li>
-          {{/each}}
         </ul>
       </div>
     </div>
