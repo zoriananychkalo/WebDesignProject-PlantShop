@@ -1,7 +1,7 @@
 <h1>Contact</h1>
 
 <div class="contact row">
-  <div class="contact-content col-md-8 col-lg-6">
+  <div class="contact-content col-md-7 col-lg-6">
     <p class="contact-intro">Questions about a plant or an order? Get in touch.</p>
 
     <h2 class="h4">Send us a message</h2>
@@ -42,4 +42,21 @@
        role="status"
        hidden>Thank you, your message has been sent.</p>
   </div>
+
+  <aside class="col-md-5 col-lg-4 ms-lg-auto">
+    <h2 class="h4">Find us</h2>
+    <p>{{contactDetails.address}}</p>
+    <p>
+      <a href="tel:{{contactDetails.phone}}">{{contactDetails.phone}}</a><br>
+      <a href="mailto:{{contactDetails.email}}">{{contactDetails.email}}</a>
+    </p>
+
+    <h2 class="h4">Opening hours</h2>
+    <dl>
+      {{#each contactDetails.hours}}
+      <dt>{{days}}</dt>
+      <dd>{{time}}</dd>
+      {{/each}}
+    </dl>
+  </aside>
 </div>

@@ -2,10 +2,8 @@
 
 {{#each visibleCategories}}
 <section class="category-section">
-  {{!-- on the full shop page each category gets a heading; on a single category page the h1 is enough --}}
-  {{#unless ../singleCategory}}
-  <h2>{{name}}</h2>
-  {{/unless}}
+  {{!-- on a single category page the h2 is hidden visually, but screen readers still need it for the heading order --}}
+  <h2 class="{{#if ../singleCategory}}visually-hidden{{/if}}">{{name}}</h2>
   {{> _productGrid}}
 </section>
 {{/each}}

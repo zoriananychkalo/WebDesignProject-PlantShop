@@ -19,15 +19,19 @@
       </div>
 
       <div class="footer-column">
-        <h2 class="footer-title">My account</h2>
+        <h2 class="footer-title">Get in touch</h2>
         <ul class="footer-links">
-          <li><a href="/account">Login or register</a></li>
-          <li><a href="/cart">Cart</a></li>
+          <li><a href="tel:{{contactDetails.phone}}">{{contactDetails.phone}}</a></li>
+          <li><a href="mailto:{{contactDetails.email}}">{{contactDetails.email}}</a></li>
+        </ul>
+        <ul class="footer-social">
+          {{#each social}}
+          <li><a href="{{url}}"><img src="/images/icon-{{icon}}.svg" alt="{{name}}" width="24" height="24"></a></li>
+          {{/each}}
         </ul>
       </div>
     </div>
 
     <p class="footer-copyright">© ATU Sligo 2026. Zoriana Nychkalo - S00289335</p>
-   </div>
+  </div>
 </footer>
-    

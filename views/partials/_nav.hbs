@@ -1,15 +1,17 @@
 <nav>
-<a href="/" class="logo-link">
+<a href="/">
   <img src="/images/logo.svg" alt="Root & Leaf" height="80">
 </a>
-     <ul>
-          <li><a class='{{#if state.home}}active{{/if}}' href='/'>Home</a></li>
-          <li><a class='{{#if state.shop}}active{{/if}}' href='/shop'>Shop</a></li>
-          <li><a class='{{#if state.about}}active{{/if}}' href='/about'>About</a></li>
-          <li><a class='{{#if state.contact}}active{{/if}}' href='/contact'>Contact</a></li>
-          <li class="account-nav-item"><a class="nav-icon" href='/account'><img src="/images/icon-account.svg" alt="Account" width="24" height="24"></a></li>
-          {{!-- cart.js puts the number of items into data-cart-count --}}
-          <li><a class="nav-icon" href='/cart'><img src="/images/icon-cart.svg" alt="Cart" width="24" height="24"> <span data-cart-count>0</span></a></li>
-
-     </ul>
+<ul id="nav-menu" class="nav-links collapse d-md-flex">
+  <li><a class='{{#if state.home}}active{{/if}}' href='/'>Home</a></li>
+  <li><a class='{{#if state.shop}}active{{/if}}' href='/shop'>Shop</a></li>
+  <li><a class='{{#if state.about}}active{{/if}}' href='/about'>About</a></li>
+  <li><a class='{{#if state.contact}}active{{/if}}' href='/contact'>Contact</a></li>
+</ul>
+<ul class="nav-icons">
+  <li><a class="nav-icon" href='/account'><img src="/images/icon-account.svg" alt="Account" width="24" height="24"></a></li>
+  {{!-- cart.js puts the number of items into data-cart-count --}}
+  <li><a class="nav-icon" href='/cart'><img src="/images/icon-cart.svg" alt="Cart" width="24" height="24"> <span data-cart-count>0</span></a></li>
+</ul>
+<button type="button" class="nav-toggle" data-bs-toggle="collapse" data-bs-target="#nav-menu" aria-expanded="false"><img src="/images/icon-menu.svg" alt="Menu" width="24" height="24"></button>
 </nav>

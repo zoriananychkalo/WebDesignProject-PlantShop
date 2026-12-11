@@ -20,27 +20,30 @@ const FREE_DELIVERY_OVER = 50;
 function cartItemHTML(product, qty) {
   return `
     <li class="cart-item">
-      <img src="${product.image}" alt="" width="80" height="80">
+      <img class="cart-item-image" src="${product.image}" alt="" width="90" height="60">
       <div class="cart-item-details">
         <a href="/product/${product.id}">${product.name}</a>
         <p class="price">${euro(product.price)} each</p>
       </div>
-      <label for="qty-${product.id}">Quantity</label>
-      <input type="number" id="qty-${product.id}" min="1" max="99"
-             value="${qty}" data-qty="${product.id}">
+      <div class="cart-item-quantity">
+        <label for="qty-${product.id}">Quantity</label>
+        <button type="button" class="qty-button" data-step="-1" data-id="${product.id}" aria-label="One less">&minus;</button>
+        <input type="number" id="qty-${product.id}" min="1" max="99"
+               value="${qty}" data-qty="${product.id}">
+        <button type="button" class="qty-button" data-step="1" data-id="${product.id}" aria-label="One more">+</button>
+      </div>
       <p class="line-total">${euro(product.price * qty)}</p>
-          <button type="button" class="cart-remove" data-remove="${product.id}">
-      <img src="/images/icon-bin.svg" alt="Remove ${product.name}" width="24" height="24">
-    </button>
+      <button type="button" class="cart-remove" data-remove="${product.id}">
+        <img src="/images/icon-bin.svg" alt="Remove ${product.name}" width="24" height="24">
+      </button>
     </li>`;
 }
 
-// HTML for the total at the bottom of the cart
 function cartSummaryHTML(total) {
   return `
     <div class="cart-summary">
       <p>Total: <strong>${euro(total)}</strong></p>
-      <a href="/checkout" class="checkout-link">Go to checkout</a>
+      <a href="/checkout" class="btn btn-primary">Checkout</a>
     </div>`;
 }
 
@@ -147,6 +150,7 @@ async function renderCart() {
 }
 
 // build the short list of products on the checkout page
+// build the short list of products on the checkout page
 async function renderOrderSummary() {
   const container = document.getElementById('order-items');
   const cart = getCart();
@@ -174,14 +178,15 @@ async function renderOrderSummary() {
   });
 
   // tell the customer when the order qualifies for free delivery
-  const delivery = total > FREE_DELIVERY_OVER
-    ? '<p class="free-delivery">Your order qualifies for free delivery.</p>'
-    : '';
+  const delivery = total > 50
+  ? '<li class="order-item free-delivery"><span>Delivery</span><span>Free</span></li>'
+  : '';
 
-  container.innerHTML = `
-    <ul class="order-list">${rows}</ul>
-    <p>Total: <strong>${euro(total)}</strong></p>
-    ${delivery}`;
+   container.innerHTML = `
+    <ul class="order-list">${rows}${delivery}</ul>
+    <p class="order-total"><span>Total</span>
+    <strong>${euro(total)}</strong></p>
+  `;
 }
 
 // ---------- listening for clicks and changes ----------
@@ -200,6 +205,21 @@ document.addEventListener('click', (event) => {
       const card = addButton.closest('article');
       const name = card ? card.querySelector('h1, h2, h3').textContent : 'Item';
       message.textContent = `Added ${name} to your cart.`;
+    }
+  }
+
+  // a "-" or "+" button next to the quantity box
+  const stepButton = event.target.closest('[data-step]');
+  if (stepButton) {
+    const id = stepButton.dataset.id;
+    const item = getCart().find((i) => i.id === id);
+    const qty = item.qty + Number(stepButton.dataset.step);
+    if (qty >= 1 && qty <= 99) {
+      setQuantity(id, qty);
+      // redrawing the cart replaces the buttons, so put keyboard focus back on the same one
+      renderCart().then(() => {
+        document.querySelector(`[data-step="${stepButton.dataset.step}"][data-id="${id}"]`).focus();
+      });
     }
   }
 

@@ -1,112 +1,30 @@
-<h1>Account</h1>
+<h1 class="centered-text">Welcome back</h1>
 
-<div class="account row">
-  <div class="account-forms col-md-8 col-lg-6">
-
-    {{!-- Bootstrap tabs: switch between Login and Register --}}
-    <ul class="account-tabs nav nav-tabs mb-3"
-        role="tablist">
-      <li class="nav-item"
-          role="presentation">
-        <button class="nav-link active"
-                id="login-tab"
-                type="button"
-                role="tab"
-                data-bs-toggle="tab"
-                data-bs-target="#login-panel"
-                aria-controls="login-panel"
-                aria-selected="true">Login</button>
-      </li>
-      <li class="nav-item"
-          role="presentation">
-        <button class="nav-link"
-                id="register-tab"
-                type="button"
-                role="tab"
-                data-bs-toggle="tab"
-                data-bs-target="#register-panel"
-                aria-controls="register-panel"
-                aria-selected="false">Register</button>
-      </li>
-    </ul>
-
-    <div class="tab-content">
-
-      {{!-- Login --}}
-      <div class="login-panel tab-pane fade show active"
-           id="login-panel"
-           role="tabpanel"
-           aria-labelledby="login-tab"
-           tabindex="0">
-        <form class="login-form">
-          <div class="form-field">
-            <label for="login-email" class="form-label">Email</label>
-            <input type="email"
-                   class="form-control"
-                   id="login-email"
-                   autocomplete="email"
-                   required>
-          </div>
-          <div class="form-field">
-            <label for="login-password" class="form-label">Password</label>
-            <input type="password"
-                   class="form-control"
-                   id="login-password"
-                   autocomplete="current-password"
-                   required>
-          </div>
-          <button type="submit" class="btn btn-primary">Log in</button>
-        </form>
-
-        {{!-- Shown after login (must stay right after the form) --}}
-        <p class="login-confirmation alert alert-success"
-           tabindex="-1"
-           role="status"
-           hidden>You are logged in.</p>
-      </div>
-
-      {{!-- Register --}}
-      <div class="register-panel tab-pane fade"
-           id="register-panel"
-           role="tabpanel"
-           aria-labelledby="register-tab"
-           tabindex="0">
-        <form class="register-form">
-          <div class="form-field">
-            <label for="register-name" class="form-label">Name</label>
-            <input type="text"
-                   class="form-control"
-                   id="register-name"
-                   autocomplete="name"
-                   required>
-          </div>
-          <div class="form-field">
-            <label for="register-email" class="form-label">Email</label>
-            <input type="email"
-                   class="form-control"
-                   id="register-email"
-                   autocomplete="email"
-                   required>
-          </div>
-          <div class="form-field">
-            <label for="register-password" class="form-label">Password (at least 8 characters)</label>
-            <input type="password"
-                   class="form-control"
-                   id="register-password"
-                   autocomplete="new-password"
-                   minlength="8"
-                   required>
-          </div>
-          <button type="submit" class="btn btn-primary">Create account</button>
-        </form>
-
-        {{!-- Shown after registering (must stay right after the form) --}}
-        <p class="register-confirmation alert alert-success"
-           tabindex="-1"
-           role="status"
-           hidden>Your account has been created.</p>
-      </div>
-
+<div class="account-form">
+  <form>
+    <div class="form-field">
+      <label for="login-email" class="form-label">Email</label>
+      <input type="email"
+             class="form-control"
+             id="login-email"
+             autocomplete="email"
+             required>
     </div>
-  </div>
+    <div class="form-field">
+      <label for="login-password" class="form-label">Password</label>
+      <input type="password"
+             class="form-control"
+             id="login-password"
+             autocomplete="current-password"
+             required>
+    </div>
+    <button type="submit" class="btn btn-primary">Log in</button>
+    <p>Don't have an account yet? <a class="inline-link" href="/register">Register now</a>.</p>
+  </form>
+
+  {{!-- Shown after login (must stay right after the form) --}}
+  <p class="alert alert-success"
+     tabindex="-1"
+     role="status"
+     hidden>You are logged in.</p>
 </div>

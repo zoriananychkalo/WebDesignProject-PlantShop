@@ -15,6 +15,18 @@ app.locals.usp = [
   'Easy returns',
 ];
 
+// contact details and opening hours, shown on the contact page
+app.locals.contactDetails = {
+  address: '12 Garden Street, Sligo, Ireland',
+  phone: '+353-71-000-0000',
+  email: 'hello@rootandleaf.example',
+  hours: [
+    { days: 'Monday to Friday', time: '9:00 - 18:00' },
+    { days: 'Saturday', time: '10:00 - 16:00' },
+    { days: 'Sunday', time: 'Closed' },
+  ],
+};
+
 // configure express to use handlebars as templating engine
 app.engine(
   'hbs',
@@ -94,11 +106,18 @@ app.get('/about', (req, res) => {
   res.render('about', { state, head });
 });
 
-// account route
+// account route (log in)
 app.get('/account', (req, res) => {
   const state = { account: true };
-  const head = { title: 'Account' };
+  const head = { title: 'Log in' };
   res.render('account', { state, head });
+});
+
+// register route
+app.get('/register', (req, res) => {
+  const state = { account: true };
+  const head = { title: 'Register' };
+  res.render('register', { state, head });
 });
 
 // shop route - every category with its products
