@@ -1,7 +1,14 @@
 {
+  "scripts": {
+    "start": "node app.js",
+    "build": "esbuild public/css/styles.css --minify --outfile=public/css/styles.min.css && esbuild public/js/cart.js --minify --outfile=public/js/cart.min.js && esbuild public/js/forms.js --minify --outfile=public/js/forms.min.js"
+  },
   "dependencies": {
     "bootstrap": "^5.3.9",
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
